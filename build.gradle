@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+description = 'backend'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+dependencies {
+    // RocketMQ Spring Boot Starter
+    implementation("org.apache.rocketmq:rocketmq-spring-boot-starter:2.3.1")
+}
+
+dependencies {
+    // Spring Data JPA（操作数据库）
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // MariaDB 官方驱动（适配 10.5 版本，3.2.0 是稳定版）
+    runtimeOnly 'org.mariadb.jdbc:mariadb-java-client:3.2.0'
+    // 连接池（Spring Boot 内置 HikariCP，无需额外引入）
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+
+
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
